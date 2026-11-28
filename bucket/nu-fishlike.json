@@ -1,5 +1,5 @@
 {
-    "version": "0.117.0-fishlike.2",
+    "version": "0.117.0-fishlike.3",
     "description": "Nushell with fish-style completion insertion (completions.insert)",
     "homepage": "https://github.com/FantomTchi7/nushell/blob/fishlike/FISHLIKE.md",
     "license": "MIT",
@@ -13,8 +13,8 @@
     ],
     "architecture": {
         "64bit": {
-            "url": "https://github.com/FantomTchi7/nushell/releases/download/0.117.0-fishlike.2/nu-fishlike-0.117.0-fishlike.2-x86_64-pc-windows-msvc.zip",
-            "hash": "15f81e938bf4bc881e386e266d12aaabe9c8c87d3bf18100ba07fe3c2c8cce33"
+            "url": "https://github.com/FantomTchi7/nushell/releases/download/0.117.0-fishlike.3/nu-fishlike-0.117.0-fishlike.3-x86_64-pc-windows-msvc.zip",
+            "hash": "e23e55dcc95403b2e19bc5452f8164947cd349e9defd3854281fb15daceb3f3d"
         }
     },
     "post_install": [
