@@ -1,0 +1,70 @@
+{
+    "version": "0.117.0-fishlike.1",
+    "description": "Nushell with fish-style completion insertion (completions.insert)",
+    "homepage": "https://github.com/FantomTchi7/nushell/blob/fishlike/FISHLIKE.md",
+    "license": "MIT",
+    "notes": [
+        "Provides the same 'nu' command as main/nu; keep only one of them installed.",
+        "Turn the feature on in config.nu:",
+        "  if 'insert' in ($env.config.completions | columns) { $env.config.completions.insert = true }",
+        "Nushell's core plugins ship next to nu.exe but aren't registered, so 'plugin list' is empty by default.",
+        "To register them, run the bundled helper in Nushell after installing or updating, then restart your shell:",
+        "  nu ($nu.current-exe | path dirname | path join 'register-core-plugins.nu')"
+    ],
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/FantomTchi7/nushell/releases/download/0.117.0-fishlike.1/nu-fishlike-0.117.0-fishlike.1-x86_64-pc-windows-msvc.zip",
+            "hash": "6504c39f8f31de9c9809640a3807b7a70c931c2ce68872225ef1dc373e787f63"
+        }
+    },
+    "post_install": [
+        "$core = 'polars', 'formats', 'gstat', 'query', 'inc'",
+        "$present = @($core | Where-Object { Test-Path -LiteralPath \"$dir\\nu_plugin_$_.exe\" })",
+        "$missing = @($core | Where-Object { $_ -notin $present })",
+        "if ($missing) {",
+        "    Write-Host \"nu-fishlike: missing core plugins: $($missing -join ', ')\" -ForegroundColor Yellow",
+        "}",
+        "$helper = @(",
+        "    '# Register Nushell core plugins, then restart your shell.'",
+        "    \"for p in [$($present -join ' ')] {\"",
+        "    '    plugin add ($nu.current-exe | path dirname | path join (''nu_plugin_'' + $p + ''.exe''))'",
+        "    '}'",
+        ")",
+        "Set-Content -LiteralPath \"$dir\\register-core-plugins.nu\" -Value $helper -Encoding ascii"
+    ],
+    "bin": "nu.exe",
+    "shortcuts": [
+        [
+            "nu.exe",
+            "Nushell",
+            "--execute \"cd ~\""
+        ]
+    ],
+    "post_uninstall": [
+        "if ($purge) {",
+        "    $Directories = [string[]](",
+        "        [System.IO.Path]::Combine($env:APPDATA,'nushell'),",
+        "        [System.IO.Path]::Combine($env:LOCALAPPDATA,'nushell')",
+        "    )",
+        "    $Directories.ForEach{",
+        "        if ([System.IO.Directory]::Exists($_)) {",
+        "            $null = [System.IO.Directory]::Delete($_,$true)",
+        "        }",
+        "    }",
+        "}"
+    ],
+    "checkver": {
+        "url": "https://api.github.com/repos/FantomTchi7/nushell/releases/latest",
+        "jsonpath": "$.tag_name"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/FantomTchi7/nushell/releases/download/$version/nu-fishlike-$version-x86_64-pc-windows-msvc.zip"
+            }
+        },
+        "hash": {
+            "url": "$baseurl/SHA256SUMS"
+        }
+    }
+}
